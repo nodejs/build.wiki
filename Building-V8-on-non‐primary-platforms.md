@@ -102,4 +102,5 @@ python3 tools/run-tests.py -j 12 --time --progress=dots --timeout=240 --no-presu
 
 1. `../../src/sandbox/testing.cc:53:10: fatal error: 'sanitizer/common_interface_defs.h' file not found`- Later clang versions have this file in the `libclang-rt-dev` package (pulls in an appropriate one e.g. `libclang-rt-20-dev`). On Fedora/RHEL the package would be `compiler-rt` (pulls in e.g. `compiler-rt20`). If you built clang as per the instructions above then go into the top level v8 source directory and `ln -s /<path_to>/llvm-project/compiler-rt/include/sanitizer`
 2. BUILD.gn needs an exclusion for `-Wlifetime-safety-permissive` as per some other platforms - add the RISC-V clause: ` && v8_current_cpu != "riscv64"` after `s390x`.
-3. There is a section in `src/heap/mutable-page.cc` which will cause a compile failure. Remove both the `static_assert` relating to `kOffsetOfFirstFastField` and `kOffsetOfLastFastField` and also the two definitions of those just above otherwise the compiler will error saying they are defined by not used
+3. To avoid unused variable warnings (which get treated as errors) comment out the `"-Wno-unused-variable"` line from `build/config/compiler/BUILD.gn`
+
