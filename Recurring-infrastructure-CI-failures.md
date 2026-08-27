@@ -60,3 +60,7 @@ On Debian-based systems you can check for recent updates that have occurred with
 grep -A1 openjdk /var/log/apt/history.log
 zgrep -A1 openjdk /var/log/apt/history.log.1.gz
 ```
+
+## `request-ci` workflow
+
+If this needs to be disabled for any reason during problematic periods this can be done via https://github.com/nodejs/node/actions/workflows/auto-start-ci.yml
