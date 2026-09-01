@@ -76,6 +76,8 @@ taskset -c 0-15 nice ninja -C out/riscv64.release
 ```
 `taskset -c 0-15 nice` optional but I wanted to restrict it on my laptop!
 
+You can show the list of `--args` parameters usein `gn args --list out/riscv64.release` to see which ones are available e.g. `v8_use_external_startup_data=false`
+
 Note that you may run into issues with compiler warnings being treated as errors. The easiest way to deal with them is to just eliminate some of those flags e.g.
 
 ```
