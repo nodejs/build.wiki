@@ -61,6 +61,40 @@ grep -A1 openjdk /var/log/apt/history.log
 zgrep -A1 openjdk /var/log/apt/history.log.1.gz
 ```
 
+## jenkins-workspace index.lock': File exists.
+
+This is a side effect of colocating the workspaces on the build machines. It causes a conflict on the workspace machines in `/home/iojs/build/workspace/node` if multiple jobs run concurrently. Likely visible on any jobs in https://ci.nodejs.org/job/node-test-commit-linux/buildTimeTrend which stopped in a few seconds.
+
+Issue: https://github.com/nodejs/build/issues/3897#issuecomment-2451883311
+
+```
+06:57:20 ERROR: Error fetching remote repo 'origin'
+06:57:20 hudson.plugins.git.GitException: Failed to fetch from git@github.com:nodejs/node.git
+06:57:20 	at PluginClassLoader for git//hudson.plugins.git.GitSCM.fetchFrom(GitSCM.java:998)
+06:57:20 	at PluginClassLoader for git//hudson.plugins.git.GitSCM.retrieveChanges(GitSCM.java:1239)
+06:57:20 	at PluginClassLoader for git//hudson.plugins.git.GitSCM._checkout(GitSCM.java:1310)
+06:57:20 	at PluginClassLoader for git//hudson.plugins.git.GitSCM.checkout(GitSCM.java:1277)
+06:57:20 	at hudson.scm.SCM.checkout(SCM.java:540)
+06:57:20 	at hudson.model.AbstractProject.checkout(AbstractProject.java:1250)
+06:57:20 	at hudson.model.AbstractBuild$AbstractBuildExecution.defaultCheckout(AbstractBuild.java:648)
+06:57:20 	at jenkins.scm.SCMCheckoutStrategy.checkout(SCMCheckoutStrategy.java:84)
+06:57:20 	at hudson.model.AbstractBuild$AbstractBuildExecution.run(AbstractBuild.java:521)
+06:57:20 	at hudson.model.Run.execute(Run.java:1843)
+06:57:20 	at PluginClassLoader for matrix-project//hudson.matrix.MatrixBuild.run(MatrixBuild.java:331)
+06:57:20 	at hudson.model.ResourceController.execute(ResourceController.java:97)
+06:57:20 	at hudson.model.Executor.run(Executor.java:456)
+06:57:20 Caused by: hudson.plugins.git.GitException: Command "git reset --hard" returned status code 128:
+06:57:20 stdout: 
+06:57:20 stderr: fatal: Unable to create '/home/iojs/build/workspace/node/.git/index.lock': File exists.
+06:57:20 
+06:57:20 Another git process seems to be running in this repository, e.g.
+06:57:20 an editor opened by 'git commit'. Please make sure all processes
+06:57:20 are terminated then try again. If it still fails, a git process
+06:57:20 may have crashed in this repository earlier:
+06:57:20 remove the file manually to continue.
+06:57:20 
+```
+
 ## `request-ci` workflow
 
 If this needs to be disabled for any reason during problematic periods this can be done via https://github.com/nodejs/node/actions/workflows/auto-start-ci.yml
