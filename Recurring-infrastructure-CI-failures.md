@@ -53,7 +53,7 @@ This is a recurring problem that causes an error message which is typically caus
 ```
 The solution is to restart the jenkins agent, typically with `systemctl restart jenkins`
 
-We could look at blocking the openjdk code from updating and having a maintenance window to update it in a controlled manner when we can do an agent restart.
+We could look at blocking the openjdk code from updating and having a maintenance window to update it in a controlled manner when we can do an agent restart: https://github.com/nodejs/build/issues/3962
 
 On Debian-based systems you can check for recent updates that have occurred with:
 ```
