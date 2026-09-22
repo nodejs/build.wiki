@@ -2,6 +2,7 @@ This page is designed to log problems that occur periodically in the CI which ar
 
 ## Merge conflicts
 
+- https://github.com/nodejs/build/issues/4445
 - https://github.com/nodejs/build/issues/4345
 - [Search for others](https://github.com/nodejs/build/issues?q=is%3Aissue%20%22merge%20conflict%22)
 - https://github.com/nodejs/build/pull/4346 (A proposed solution which got closed)
