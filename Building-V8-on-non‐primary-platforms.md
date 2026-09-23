@@ -85,7 +85,7 @@ find build/ \( -name "*.gn" -o -name "*.gni" \) | \
   xargs sed -i -e '/-fdiagnostics-show-inlining-chain/d' \
                -e '/-fno-lifetime-dse/d'\
                -e '/-fsanitize-ignore-for-ubsan-feature=array-bounds/d' \
-               -e '/-fsanitize-ignore-for-ubsan-feature=return/d \
+               -e '/-fsanitize-ignore-for-ubsan-feature=return/d' \
                 -e '/-Wno-unsafe-buffer-usage-in-static-sized-array/d' \
                 -e '/-Wno-unused-but-set-global/d' \
                 -e '/-fno-lifetime-dse/d' \
