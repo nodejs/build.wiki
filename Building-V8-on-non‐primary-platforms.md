@@ -12,7 +12,7 @@ Because of the above I decided that Ubuntu 25.10 was the best option as it had m
 apt install build-essential ccache git curl cmake python3
 git clone https://github.com/llvm/llvm-project.git
 cd llvm-project
-git checkout release/v21.x
+git checkout release/21.x
 mkdir build
 cd build
 cmake -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local/clang-21 -G "Unix Makefiles" ../llvm
