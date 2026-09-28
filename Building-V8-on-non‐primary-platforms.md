@@ -53,6 +53,24 @@ export DEPOT_TOOLS_BOOTSTRAP_PYTHON3=0
 ```
 The last of these is rquired when depot_tools is not at the start of your path.
 
+When you do this you'll get a `third_party/llvm-build/Release+Asserts/bin` folder which contains various binary tools (compiler and associated things) for x64 which will not work for your setup. In order to replace these with useful ones you should delete (or move) these and link to the ones you want to use. There may be another way of overriding this, but this method should work:
+
+```
+mkdir v8/third_party/llvm-build/Release+Asserts/bin/backup
+mv v8/third_party/llvm-build/Release+Asserts/bin/* v8/third_party/llvm-build/Release+Asserts/bin/backup
+ln -s /usr/local/clang-21/bin/* v8/third_party/llvm-build/Release+Asserts/bin
+ln -sf /usr/bin/ccache v8/third_party/llvm-build/Release+Asserts/bin/clang
+ln -sf /usr/bin/ccache v8/third_party/llvm-build/Release+Asserts/bin/clang++
+```
+Without this the compiler won't run, and other methods of fixing this up may result in issues such as:
+
+```
+../../third_party/libc++/src/include/stddef.h:39:15: fatal error: 'stddef.h' file not found
+   39 | #include_next <stddef.h>
+      |               ^~~~~~~~~~
+1 error generated.
+```
+
 # Fetch V8
 
 The depot_tools provides helper utilities for cloning V8 and its subtrees. This is via the `fetch` command and the underlying `gclient` command. Note that once you've done a fetch various things are put in place (`.gcs_entries` `.gclient` and the `v8` directory) which prevent you from running an initial fetch again so if you run into a problem and cannot run `gclient sync` which typically brings things up to date then you'll need to delete those three entries from the file system.
