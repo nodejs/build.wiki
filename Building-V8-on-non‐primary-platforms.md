@@ -6,6 +6,16 @@ Prerequisites:
 
 Because of the above I decided that Ubuntu 25.10 was the best option as it had most of the correct versions of the various prereqs available.
 
+Note that you can also build python 3.13 fairly easily if required - this will require the openssl dev headers (`libssl-dev` on Debian systems):
+```
+wget https://www.python.org/ftp/python/3.13.15/Python-3.13.15.tar.xz
+tar xpfJ Python-3.13.15.tar.xz 
+cd Python-3.13.15/
+./configure --prefix=/usr/local/python3.13
+make -j8
+make install # as root
+```
+
 # First - some setup and building clang21:
 
 ```
@@ -44,9 +54,9 @@ This should give you most of the prereqs that you need
 ```
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 ```
-Note that if you're not on x64 various things in there won't work, so we have to use the versions of `ninja` and `gn` we have on the system in preference to the ones in depot_tools. This contrasts with most of the V8 docs. Set your environment as follows:
+Note that if you're not on x64 various things in there won't work, so we have to use the versions of `ninja` and `gn` we have on the system in preference to the ones in depot_tools. This contrasts with most of the V8 docs. Set your environment as follows (Python only needed it you self-compiled earlier to get a version pre-3.14):
 ```
-export PATH=/usr/local/clang-21/bin:$HOME/bin:$PATH:$PWD/depot_tools
+export PATH=/usr/local/python3.13:/usr/local/clang-21/bin:$HOME/bin:$PATH:$PWD/depot_tools
 export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
 export RUSTC_BOOTSTRAP=1
 export DEPOT_TOOLS_BOOTSTRAP_PYTHON3=0
