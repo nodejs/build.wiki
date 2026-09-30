@@ -56,12 +56,12 @@ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 ```
 Note that if you're not on x64 various things in there won't work, so we have to use the versions of `ninja` and `gn` we have on the system in preference to the ones in depot_tools. This contrasts with most of the V8 docs. Set your environment as follows (Python only needed it you self-compiled earlier to get a version pre-3.14):
 ```
-export PATH=/usr/local/python3.13:/usr/local/clang-21/bin:$HOME/bin:$PATH:$PWD/depot_tools
+export PATH=/usr/local/python3.13/bin:/usr/local/clang-21/bin:$HOME/bin:$PATH:$PWD/depot_tools
 export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
 export RUSTC_BOOTSTRAP=1
 export DEPOT_TOOLS_BOOTSTRAP_PYTHON3=0
 ```
-The last of these is rquired when depot_tools is not at the start of your path.
+The last of these is required when depot_tools is not at the start of your path.
 
 When you do this you'll get a `third_party/llvm-build/Release+Asserts/bin` folder which contains various binary tools (compiler and associated things) for x64 which will not work for your setup. In order to replace these with useful ones you should delete (or move) these and link to the ones you want to use. There may be another way of overriding this, but this method should work:
 
@@ -100,9 +100,9 @@ The recommended way in the V8 docs is to use `tools/dev/gm.py x64.release` and `
 ```
 gn gen out/riscv64.release --args='is_debug=false target_cpu="riscv64" v8_target_cpu="riscv64" v8_enable_temporal_support=false clang_use_chrome_plugins=false'
 tools/dev/v8gen.py list # Optional step which will show the available targets
-taskset -c 0-15 nice ninja -C out/riscv64.release
+taskset -c 0-7 nice ninja -C out/riscv64.release
 ```
-`taskset -c 0-15 nice` optional but I wanted to restrict it on my laptop!
+`taskset -c 0-7 nice` optional but I wanted to restrict it on my laptop and when running on a K3 where it needs to be limited to one set of cores and not detect all 16!
 
 You can show the list of `--args` parameters usein `gn args --list out/riscv64.release` to see which ones are available e.g. `v8_use_external_startup_data=false`
 
