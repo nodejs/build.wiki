@@ -99,3 +99,7 @@ Issue: https://github.com/nodejs/build/issues/3897#issuecomment-2451883311
 ## `request-ci` workflow
 
 If this needs to be disabled for any reason during problematic periods this can be done via https://github.com/nodejs/node/actions/workflows/auto-start-ci.yml
+
+## Disk space required on test machines
+
+As per https://github.com/nodejs/build/issues/4516 25G is not really sufficient for a test machine. The node workspace will use about 5G now and citgm-smoker about 2G. The ccache directory is typically over 5G, plus node-addon-api has copies of the node-gyp headers and other jobs may leave things in the temp directories such as `node-coverage*` and `perf*.map` 
