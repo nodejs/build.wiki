@@ -103,3 +103,23 @@ If this needs to be disabled for any reason during problematic periods this can 
 ## Disk space required on test machines
 
 As per https://github.com/nodejs/build/issues/4516 25G is not really sufficient for a test machine. The node workspace will use about 5G now and citgm-smoker about 2G. The ccache directory is typically over 5G, plus node-addon-api has copies of the node-gyp headers and other jobs may leave things in the temp directories such as `node-coverage*` and `perf*.map` 
+
+## Race condition on workspace machines
+
+There is a race condition that occurs from our overriding of the jenkins workspace directory on the builds. On the workspace machines each has its own workspace at e.g. `node-test-commit-linux@4` git still performance some operations in `/home/iojs/build/workspace/node` and that can result in two instances of a job trying to access it together. At the time of writing we do not have a solution for this but it is covered in https://github.com/nodejs/build/issues/3897#issuecomment-2451883311
+```
+15:46:34  > git fetch --no-tags --force --progress -- git@github.com:nodejs/node.git +refs/heads/*:refs/remotes/origin/* +refs/pull/66875/head:refs/remotes/origin/_jenkins_local_branch # timeout=20
+15:46:35  > git rev-parse refs/remotes/origin/_jenkins_local_branch^{commit} # timeout=10
+15:46:35 Checking out Revision b6119be932e12bb0921d2dbd6010bb03e702f3ad (refs/remotes/origin/_jenkins_local_branch)
+15:46:35  > git config core.sparsecheckout # timeout=10
+15:46:35  > git checkout -f b6119be932e12bb0921d2dbd6010bb03e702f3ad # timeout=10
+15:46:36 hudson.plugins.git.GitException: Command "git checkout -f b6119be932e12bb0921d2dbd6010bb03e702f3ad" returned status code 128:
+15:46:36 stdout: 
+15:46:36 stderr: fatal: Unable to create '/home/iojs/build/workspace/node/.git/index.lock': File exists.
+15:46:36 
+15:46:36 Another git process seems to be running in this repository, e.g.
+15:46:36 an editor opened by 'git commit'. Please make sure all processes
+15:46:36 are terminated then try again. If it still fails, a git process
+15:46:36 may have crashed in this repository earlier:
+15:46:36 remove the file manually to continue.
+```
