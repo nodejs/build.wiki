@@ -45,6 +45,7 @@ git update-ref -d refs/heads/jenkins-node-test-commit-windows-fanned-00e42071957
 
 - https://github.com/nodejs/build/issues/4232
 - https://github.com/nodejs/build/issues/4438
+- https://github.com/nodejs/build/issues/4563 (On a [jenkins-workspace](https://ci.nodejs.org/label/jenkins-workspace/) machine)
 
 This is a recurring problem that causes an error message which is typically caused by unattended updates which update java without restarting the jenkins agent. It results in messages such as this:
 ```
@@ -52,6 +53,11 @@ This is a recurring problem that causes an error message which is typically caus
 17:52:21 ERROR: Error cloning remote repo 'origin'
 17:52:21 hudson.plugins.git.GitException: Could not init /home/iojs/build/workspace/node
 ```
+If it happens on the workspace machines it can manifest itself as:
+```
+ERROR: Workspace has a .git repository, but it appears to be corrupt.
+```
+
 The solution is to restart the jenkins agent, typically with `systemctl restart jenkins`
 
 We could look at blocking the openjdk code from updating and having a maintenance window to update it in a controlled manner when we can do an agent restart: https://github.com/nodejs/build/issues/3962
